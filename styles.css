@@ -92,8 +92,12 @@ body.has-map-bg::before {
   background-image: url("images/kenyan-map-svg.png");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: contain;
-  opacity: 0.85;
+  /* The source is 388x480. `contain` on a desktop viewport upscales it ~1.9x,
+     which is what made it look soft; holding it at 72% of the viewport height
+     keeps it near 1.3x, and the low opacity turns it into a watermark rather
+     than a competing graphic. */
+  background-size: auto 72%;
+  opacity: 0.32;
 }
 
 body.has-map-bg::after {
@@ -1324,6 +1328,21 @@ main { padding-top: 0; }
   inset: 0;
   z-index: 0;
 }
+/* The vertical wash alone leaves white copy sitting on bright shirts at
+   mid-height, where it is only ~45% dark. This adds a bed under the text
+   column on the left and fades out before the right-hand card. */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to right,
+    rgba(17,19,24,0.70) 0%,
+    rgba(17,19,24,0.50) 38%,
+    rgba(17,19,24,0) 68%);
+}
+
 .hero-bg::after {
   content: "";
   position: absolute;
@@ -1331,6 +1350,14 @@ main { padding-top: 0; }
   background: linear-gradient(to bottom, rgba(17,19,24,0.55) 0%, rgba(17,19,24,0.45) 60%, rgba(17,19,24,0.92) 100%);
   z-index: 1;
   pointer-events: none;
+}
+
+/* Phones stack the copy full width, so a left-to-right bed would only darken
+   one side; a flat wash does the same job evenly. */
+@media (max-width: 820px) {
+  .hero-bg::before {
+    background: rgba(17,19,24,0.28);
+  }
 }
 .hero-bg-layer {
   position: absolute;
@@ -1424,26 +1451,29 @@ main { padding-top: 0; }
 .social-sticky {
   position: fixed;
   bottom: var(--space-3);
-  left: var(--space-3);
+  right: var(--space-3);
   z-index: 60;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  background: rgba(17,19,24,0.88);
-  padding: 0.6rem 0.45rem;
-  border: var(--rule-strong);
+  gap: 0;
+  background: rgba(17, 19, 24, 0.92);
+  padding: 0.3rem;
+  /* a light hairline keeps the bar from dissolving into dark photography;
+     it is invisible against the paper sections */
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .social-sticky a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  color: #b9b6d6;
+  width: 34px;
+  height: 34px;
+  color: rgba(255, 255, 255, 0.62);
   transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
 }
-.social-sticky a:hover { color: #7fc79a; background: rgba(127,199,154,0.1); }
-.social-sticky svg { width: 18px; height: 18px; }
+.social-sticky a + a { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.social-sticky a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.social-sticky svg { width: 16px; height: 16px; }
 
 /* Footer social row */
 .footer-social {
@@ -1695,7 +1725,9 @@ main { padding-top: 0; }
     background: var(--accent);
     border-color: var(--accent);
   }
-  .social-sticky { bottom: var(--space-2); left: var(--space-2); flex-direction: row; gap: 0.3rem; padding: 0.4rem 0.6rem; }
+  /* A fixed rail has nowhere to sit on a phone — it lands on top of body copy.
+     The footer carries the same links, so it is dropped here. */
+  .social-sticky { display: none; }
 
   /* hero inner text: tighten vertical gaps so content fits on one screen */
   .hero-title { margin-bottom: var(--space-3); }
