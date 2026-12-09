@@ -1,7 +1,7 @@
 ATIH WEBSITE — IMAGE MANIFEST
 =============================
 
-131 image files, about 21 MB total. This file describes how images are
+148 image files, about 21 MB total. This file describes how images are
 organised and named, and lists the ones no page references. It does not
 enumerate every file: that list goes stale the moment an image is added or
 renamed, which is exactly what happened to the previous version of this file.
@@ -24,6 +24,11 @@ images/projects/  27 files    Case-study imagery for Mkulima Alert, Tulia Tag,
                                climate-action-fund). Those four have no size
                                variants: the hero sets them as background-image,
                                which cannot use srcset.
+images/sdg/       17 files    Official UN SDG tiles (goals 1–17), square
+                               240x240 WebP, each cropped to its colour block
+                               and padded so the grid lines up. Used only by
+                               the home page SDG section; the alt text carries
+                               the goal name for screen readers.
 images/team/      22 files    Team portraits and studio/group photos.
 images/iot/       22 files    Sensor and field-deployment photos (gallery).
 images/events/    22 files    Award, summit, presentation and tree-planting

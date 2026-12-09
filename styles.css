@@ -411,7 +411,7 @@ main { padding-top: 0; }
 .section-intro .intro-figure { margin: 0; }
 .section-intro .intro-figure img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border: var(--rule-strong);
   transition: border-color var(--dur) ease;
@@ -561,7 +561,7 @@ main { padding-top: 0; }
   text-align: left;
   border-left: 1px solid rgba(255, 255, 255, 0.28);
 }
-.stat-card:first-child { border-left: 0; padding-left: 0; }
+.stat-card:first-child { border-left: 0; }
 
 .stat-number {
   font-size: clamp(2.6rem, 5vw, 4rem);
@@ -590,47 +590,11 @@ main { padding-top: 0; }
 
 .sdg-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: var(--space-2);
   padding-bottom: var(--space-5);
 }
-
-.sdg-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: var(--space-3) var(--space-3);
-  border: var(--rule-strong);
-  border-top: 3px solid var(--accent);
-  background: var(--paper);
-  transition: border-top-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-}
-.sdg-card:hover {
-  border-top-color: var(--ink);
-  box-shadow: 0 4px 18px rgba(13,115,119,0.10);
-}
-
-.sdg-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  flex-shrink: 0;
-}
-
-.sdg-name {
-  font-size: 0.82rem;
-  font-weight: 650;
-  color: var(--ink);
-  line-height: 1.35;
-}
+.sdg-card img { display: block; width: 100%; height: auto; }
 
 /* ==========================================================================
    Service grid (home): ruled blocks, no boxes, no shadows
@@ -1249,7 +1213,7 @@ main { padding-top: 0; }
   .section-intro .intro-figure img { max-height: 420px; }
 
   .stats-band { grid-template-columns: 1fr; }
-  .stat-card { border-left: 0; border-top: var(--rule); padding-left: 0; }
+  .stat-card { border-left: 0; border-top: var(--rule); }
   .stat-card:first-child { border-top: 0; }
 
   .service-row { grid-template-columns: 1fr; gap: var(--space-3); }
@@ -1292,7 +1256,7 @@ main { padding-top: 0; }
   .footer-columns { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
   .footer-link { font-size: 0.85rem; }
   .footer-list { gap: 0.5rem; }
-  .sdg-grid { grid-template-columns: 1fr; }
+
 
   .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; text-align: center; }
   .button-primary,
