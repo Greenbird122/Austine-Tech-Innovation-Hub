@@ -1,17 +1,19 @@
 ATIH WEBSITE — IMAGE MANIFEST
 =============================
 
-130 image files, about 21 MB total. This file describes how images are
+131 image files, about 21 MB total. This file describes how images are
 organised and named, and lists the ones no page references. It does not
 enumerate every file: that list goes stale the moment an image is added or
 renamed, which is exactly what happened to the previous version of this file.
 
 FOLDERS
 -------
-images/brand/      7 files    Logos and site banner. logo.jpg + logo-132/264
-                               variants feed the header logo card; banner.jpg
-                               is the home intro image, the OG share image and
-                               a hero slide.
+images/brand/      8 files    Logos and site banner. logo-mark.png is the
+                               transparent monogram used in the header on all
+                               pages; logo.jpg + logo-132/264 are the full
+                               brand sheet (wordmark, tagline) kept for print
+                               and social. banner.jpg is the home intro image,
+                               the OG share image and a hero slide.
 images/services/  29 files    Service photography used by the home page freeze
                                sections, the services pages and the gallery.
 images/projects/  27 files    Case-study imagery for Mkulima Alert, Tulia Tag,
@@ -51,7 +53,7 @@ Pages reference the set with srcset + sizes, e.g.
          loading="lazy" decoding="async" alt="...">
 
 Not every image has the full set — smaller ones stop at 480/960, and the logo
-uses 132/264. When adding an image, generate the whole ladder so the browser
+sheet uses 132/264. When adding an image, generate the whole ladder so the browser
 has a small file to pick on phones.
 
 Carousel slides render at 3:2; crop to 1200x800 for best results. Missing files
@@ -71,10 +73,16 @@ These exist on disk but no page references them. Use or delete:
     images/events/austine-early.jpg           52 KB
     images/services/product-advisory.jpg      44 KB
     images/projects/agriculture-logo.jpg      32 KB
+    images/brand/logo.jpg                     48 KB
+    images/brand/logo-264.jpg                  9 KB
+    images/brand/logo-132.jpg                  4 KB
 
 The two PNGs and the marketing JPGs are oversized leftovers from an earlier
 draft; deleting them removes roughly 5.7 MB from the repository. Note that
 tree-planting.jpg and banner.jpg are used — only the .png copies are spare.
+
+The logo sheet is the exception: it is deliberately kept even though no page
+points at it. The header renders logo-mark.png, a monogram cropped from it.
 
 REGENERATING THE UNREFERENCED LIST
 ----------------------------------

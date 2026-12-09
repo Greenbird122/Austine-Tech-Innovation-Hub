@@ -177,8 +177,7 @@ p { text-wrap: pretty; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
   padding: 0.85rem var(--space-3);
   min-height: 88px;
   background: var(--paper);
@@ -203,27 +202,56 @@ p { text-wrap: pretty; }
                 box-shadow var(--dur) var(--ease);
   }
 
+  /* Two paint layers behind the bar, both transparent by default so nothing
+     shows when the header is in flow:
+       ::before — the paper fill, faded in once the page scrolls
+       ::after  — a scrim that brings the top of the hero photo down in value
+                  so white type never sits on a bright shirt.
+     A pseudo-element always paints above its own element's background, so the
+     fill has to live here rather than in .site-header--overlay's background. */
+  .site-header--overlay::before,
+  .site-header--overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .site-header--overlay::before {
+    background: var(--paper);
+    opacity: 0;
+  }
+
+  .site-header--overlay::after {
+    background: linear-gradient(to bottom, rgba(8, 11, 16, 0.62), rgba(8, 11, 16, 0));
+    opacity: 1;
+  }
+
+  .site-header--overlay.is-stuck::before { opacity: 1; }
+  .site-header--overlay.is-stuck::after { opacity: 0; }
+
   /* white type over the hero photo */
   .site-header--overlay .brand-name { color: #fff; }
-  .site-header--overlay .brand-full { color: #9be0b8; }
-  .site-header--overlay .nav-link { color: rgba(255, 255, 255, 0.82); }
+  .site-header--overlay .brand-full { color: rgba(255, 255, 255, 0.72); }
+  .site-header--overlay .brand-mark { filter: brightness(0) invert(1); }
+  .site-header--overlay .nav-link { color: rgba(255, 255, 255, 0.9); }
   .site-header--overlay .nav-link:hover { color: #fff; }
   body[data-page="home"] .site-header--overlay .nav-link[href="index.html"] { color: #fff; }
-  .site-header--overlay .nav-cta { background: #fff; color: var(--ink); }
-  .site-header--overlay .nav-cta:hover { background: #fff; color: var(--accent-dark); }
 
   /* scrolled: back to the standard opaque bar */
   .site-header--overlay.is-stuck {
-    background: var(--paper);
     border-bottom-color: var(--line-strong);
   }
   .site-header--overlay.is-stuck .brand-name { color: var(--ink); }
-  .site-header--overlay.is-stuck .brand-full { color: var(--accent); }
+  .site-header--overlay.is-stuck .brand-full { color: var(--ink-soft); }
+  .site-header--overlay.is-stuck .brand-mark { filter: none; }
   .site-header--overlay.is-stuck .nav-link { color: var(--ink-soft); }
   .site-header--overlay.is-stuck .nav-link:hover { color: var(--ink); }
+  .site-header--overlay.is-stuck .nav-cta,
+  .site-header--overlay.is-stuck .nav-cta:hover { color: #fff; }
   body[data-page="home"] .site-header--overlay.is-stuck .nav-link[href="index.html"] { color: var(--ink); }
-  .site-header--overlay.is-stuck .nav-cta { background: var(--ink); color: #fff; }
-  .site-header--overlay.is-stuck .nav-cta:hover { background: var(--accent-grad); color: #fff; }
 }
 
 .brand-block {
@@ -235,94 +263,15 @@ p { text-wrap: pretty; }
   box-shadow: none;
 }
 
-/* 3D Rotating Logo Card (enlarged with white card & navy blue typography) */
-.brand-scene {
-  width: 66px;
-  height: 66px;
-  perspective: 800px;
+/* Monogram: transparent PNG cropped from the brand sheet, so it sits on the
+   bar and on the hero photo without a card, frame or shadow. The overlay
+   header flips it to a white silhouette with a filter; no second asset. */
+.brand-mark {
+  display: block;
+  height: 40px;
+  width: auto;
   flex-shrink: 0;
-  position: relative;
-}
-
-.brand-card {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: flipBrandLogo 8s infinite ease-in-out;
-  transition: transform 0.4s var(--ease);
-}
-
-.brand-block:hover .brand-card {
-  animation-play-state: paused;
-}
-
-.brand-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 12px;
-  border: 1px solid rgba(23, 18, 60, 0.14);
-  background: #ffffff;
-  box-shadow: 0 8px 24px -4px rgba(23, 18, 60, 0.14), 0 2px 6px rgba(23, 18, 60, 0.06);
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-}
-
-.brand-front {
-  transform: rotateX(0deg) translateZ(24px);
-}
-
-.brand-back {
-  transform: rotateX(180deg) translateZ(24px);
-  background: #ffffff;
-  border: 1px solid rgba(23, 18, 60, 0.16);
-  padding: 6px 4px;
-}
-
-.brand-logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  margin: 0;
-}
-
-.brand-slogan {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  gap: 4px;
-  text-align: center;
-}
-
-.slogan-line {
-  margin: 0;
-  padding: 0;
-  font-size: 0.54rem;
-  font-weight: 750;
-  color: #17123c;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  display: block;
-}
-
-@keyframes flipBrandLogo {
-  0%, 35% { transform: rotateX(0deg); }
-  50%, 85% { transform: rotateX(180deg); }
-  100% { transform: rotateX(360deg); }
+  transition: filter var(--dur) var(--ease);
 }
 
 .brand-text {
@@ -353,15 +302,15 @@ p { text-wrap: pretty; }
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.1rem;
   list-style: none;
   padding: 0;
 }
 
 .nav-link {
   display: inline-block;
-  padding: 0.55rem 0.95rem;
-  font-size: 0.78rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -379,19 +328,26 @@ body[data-page="gallery"] .nav-link[href="gallery.html"],
 body[data-page="team"] .nav-link[href="team.html"],
 body[data-page="contact"] .nav-link[href="contact.html"] {
   color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 2px;
+  background-position: center calc(100% - 0.36rem);
+  background-repeat: no-repeat;
 }
 
 .nav-cta {
   margin-left: var(--space-2);
   color: #fff;
-  background: var(--ink);
-  padding: 0.65rem 1.35rem;
+  background: var(--accent);
+  padding: 0.65rem 1.3rem;
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   transition: background var(--dur-fast) ease;
 }
+/* The CTA is also a .nav-link, so it needs the second class to stop the
+   nav's grey label colour winning on source order. */
+.nav-link.nav-cta { color: #fff; }
+
 .nav-cta:hover { color: #fff; background: var(--accent-grad); }
 
 .nav-toggle {
@@ -1316,12 +1272,8 @@ main { padding-top: 0; }
   /* hide the "Austine Tech Innovation Hub" subtitle — too long at <360px */
   .brand-full { display: none; }
 
-  .brand-block { gap: 0.75rem; }
-  .brand-scene { width: 52px; height: 52px; }
-  .brand-front { transform: rotateX(0deg) translateZ(20px); }
-  .brand-back { transform: rotateX(180deg) translateZ(20px); padding: 4px; }
-  .brand-slogan { gap: 2px; }
-  .slogan-line { font-size: 0.44rem; line-height: 1.15; }
+  .brand-block { gap: 0.7rem; }
+  .brand-mark { height: 30px; }
   .brand-name { font-size: 1.25rem; }
 
   /* section: minimum breathing room only */
