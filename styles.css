@@ -589,10 +589,15 @@ main { padding-top: 0; }
 .sdg-section .section-head { margin-bottom: var(--space-4); }
 
 .sdg-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;      /* centres the short last row */
   gap: var(--space-2);
   padding-bottom: var(--space-5);
+}
+.sdg-card {
+  flex: 0 1 calc((100% - 6 * var(--space-2)) / 7);   /* seven per row */
+  min-width: 108px;
 }
 .sdg-card img { display: block; width: 100%; height: auto; }
 
