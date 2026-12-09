@@ -438,27 +438,6 @@
     update();
   }
 
-  /* ---------- Animated bands: only run the gradient spin while on screen ----------
-     The bands otherwise repaint every frame for the life of the page, even when
-     scrolled away. Pausing off-screen keeps the look and drops the cost. */
-  function initAnimatedBands() {
-    var bands = document.querySelectorAll(".stats-band, .cta-band");
-    if (!bands.length) return;
-
-    if (!("IntersectionObserver" in window)) {
-      bands.forEach(function (b) { b.classList.add("in-view"); });
-      return;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("in-view", entry.isIntersecting);
-      });
-    }, { threshold: 0 });
-
-    bands.forEach(function (b) { observer.observe(b); });
-  }
-
   /* ---------- Contact form (mailto)
      POST to mailto: is unreliable across browsers — build the mailto: URL
      from the fields instead. Still no backend, nothing leaves the page. */
@@ -626,7 +605,6 @@
     initCountUp();
     initHeader();
     initContactForm();
-    initAnimatedBands();
     initCarousels();
     initFreezeSections();
     initHorizontalGallery();

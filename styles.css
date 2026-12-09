@@ -533,27 +533,16 @@ main { padding-top: 0; }
 /* ==========================================================================
    Stats band: one ruled strip, vertical dividers, left-aligned
    ========================================================================== */
-/* the rotating blend: a LINEAR gradient whose angle sweeps a full 360deg
-   around center — colors flow around the band, no wedges, no spinning box.
-   Registered custom property so the angle animates smoothly; browsers
-   without @property support simply show it as a static gradient. */
-@property --spin {
-  syntax: "<angle>";
-  initial-value: 135deg;
-  inherits: false;
-}
-
-@keyframes spin-angle { to { --spin: 495deg; } }
-
+/* Both dark bands are solid ink, like the hero and footer: the site runs on
+   paper, ink and one accent, and the animated gradients were the only place
+   that language broke. */
 .stats-band {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: 0;
   margin-top: var(--space-5);
   margin-bottom: 0;
-  background: linear-gradient(135deg, #49966a 0%, #41895c 40%, #0d7377 78%, #2f7a4e 100%); /* static fallback */
-  background: linear-gradient(var(--spin), #49966a 0%, #41895c 40%, #0d7377 78%, #2f7a4e 100%);
-  animation: spin-angle 32s linear infinite;
+  background: var(--ink);
 }
 
 .stat-card {
@@ -571,7 +560,7 @@ main { padding-top: 0; }
   color: #ffffff;
 }
 
-.stat-number .stat-suffix { color: #cfe9d8; }
+.stat-number .stat-suffix { color: rgba(255, 255, 255, 0.55); }
 
 .stat-label {
   font-size: 0.72rem;
@@ -998,17 +987,15 @@ main { padding-top: 0; }
   margin-top: var(--space-7);
   margin-bottom: var(--space-6);
   padding: var(--space-5) var(--space-4);
-  background: linear-gradient(135deg, #262254 0%, #0b052e 45%, #17393f 72%, #0d7377 100%); /* static fallback */
-  background: linear-gradient(var(--spin), #262254 0%, #0b052e 45%, #17393f 72%, #0d7377 100%);
-  animation: spin-angle 26s linear infinite reverse;
-  border-top: 4px solid var(--sage);
+  background: var(--ink);
+  border-top: 3px solid var(--accent);
   color: #fff;
   position: relative;
   overflow: hidden;
 }
 
-/* Matrix texture layer (glyph rain + scanlines) removed: the dark bands now
-   carry their rotating gradient alone. */
+/* Dark surfaces are flat ink, so the quote band, the CTA and the footer read
+   as one family with the hero. */
 
 .cta-band > *,
 .site-footer > * { position: relative; z-index: 1; }
@@ -1025,8 +1012,8 @@ main { padding-top: 0; }
    Footer
    ========================================================================== */
 .site-footer {
-  border-top: 4px solid var(--sage);
-  background: linear-gradient(180deg, #1b1745 0%, #0b052e 100%);
+  border-top: 3px solid var(--accent);
+  background: var(--ink);
   padding: var(--space-6) var(--space-3) var(--space-4);
   position: relative;
   overflow: hidden;
@@ -1035,7 +1022,7 @@ main { padding-top: 0; }
 .footer-brand { max-width: 1280px; margin: 0 auto var(--space-5); }
 .footer-brand-name { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; color: #ffffff; }
 .footer-tagline {
-  color: #8f8bb8;
+  color: rgba(255, 255, 255, 0.55);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1057,14 +1044,14 @@ main { padding-top: 0; }
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: #ffffff;
-  border-bottom: 2px solid var(--sage);
+  border-bottom: 2px solid var(--accent);
   display: inline-block;
   padding-bottom: 0.4rem;
   margin-bottom: var(--space-2);
 }
 
 .footer-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
-.footer-link { color: #b9b6d6; font-size: 0.95rem; transition: color var(--dur-fast) ease; }
+.footer-link { color: rgba(255, 255, 255, 0.62); font-size: 0.95rem; transition: color var(--dur-fast) ease; }
 .footer-link:hover { color: #7fc79a; }
 
 .footer-legal { max-width: 1280px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: var(--space-3); }
@@ -1455,7 +1442,7 @@ main { padding-top: 0; }
   border-top: 1px solid rgba(255,255,255,0.1);
 }
 .footer-social a {
-  color: #b9b6d6;
+  color: rgba(255, 255, 255, 0.62);
   transition: color var(--dur-fast) ease;
 }
 .footer-social a:hover { color: #7fc79a; }
@@ -2102,21 +2089,7 @@ main { padding-top: 0; }
   }
 }
 
-/* ==========================================================================
-   Animated bands: the rotating gradient only runs while the band is on screen.
-   Off-screen it pauses, so the page stops repainting every frame for panels
-   nobody is looking at. JS toggles .in-view via IntersectionObserver; without
-   JS the gradient simply renders as a static panel.
-   ========================================================================== */
-.stats-band,
-.cta-band { animation-play-state: paused; }
-.stats-band.in-view,
-.cta-band.in-view { animation-play-state: running; }
 
-@media (prefers-reduced-motion: reduce) {
-  .stats-band,
-  .cta-band { animation: none; }
-}
 
 /* ==========================================================================
    Closing band: a testimonials carousel on top, the CTA beneath it.
