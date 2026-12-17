@@ -517,6 +517,39 @@
     update();
   }
 
+  /* ---------- Team photo selection ----------
+     Default: all photos in colour. When one card is selected, the others
+     grey out; selecting the same card again clears the selection. */
+  function initTeamSelection() {
+    var grids = document.querySelectorAll(".team-grid");
+    if (!grids.length) return;
+    grids.forEach(function (grid) {
+      var cards = grid.querySelectorAll(".team-card");
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          var already = card.classList.contains("is-selected");
+          cards.forEach(function (c) { c.classList.remove("is-selected"); });
+          if (already) {
+            grid.classList.remove("has-selection");
+          } else {
+            card.classList.add("is-selected");
+            grid.classList.add("has-selection");
+          }
+        });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      grids.forEach(function (grid) {
+        if (!grid.contains(e.target)) {
+          grid.classList.remove("has-selection");
+          grid.querySelectorAll(".team-card").forEach(function (c) {
+            c.classList.remove("is-selected");
+          });
+        }
+      });
+    });
+  }
+
   /* ---------- Contact form (mailto)
      POST to mailto: is unreliable across browsers — build the mailto: URL
      from the fields instead. Still no backend, nothing leaves the page. */
@@ -689,6 +722,7 @@
     initFreezeSections();
     initHorizontalGallery();
     initStackingCards();
+    initTeamSelection();
     initTypewriter();
     initGalleryPage();
   }
