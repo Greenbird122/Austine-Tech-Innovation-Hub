@@ -590,6 +590,22 @@ main { padding-top: 0; }
 }
 .sdg-card img { display: block; width: 100%; height: auto; }
 
+/* SDG icons: subtle pop-up on scroll, bar-graph style (row by row, icon by icon) */
+.sdg-card {
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+.js .sdg-grid[data-sdg-reveal]:not(.is-visible) .sdg-card {
+  opacity: 0;
+  transform: translateY(26px) scale(0.9);
+}
+.js .sdg-grid[data-sdg-reveal].is-visible .sdg-card {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition-delay: var(--sdg-delay, 0ms);
+}
+
 /* ==========================================================================
    Service grid (home): ruled blocks, no boxes, no shadows
    ========================================================================== */
@@ -1158,6 +1174,7 @@ main { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-animate] { opacity: 1; transform: none; transition: none; }
+  .js .sdg-grid[data-sdg-reveal] .sdg-card { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
 

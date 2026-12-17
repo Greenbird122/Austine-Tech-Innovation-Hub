@@ -74,6 +74,38 @@
     items.forEach(function (item) { observer.observe(item); });
   }
 
+  /* ---------- SDG icons reveal (bar-graph style) ---------- */
+  function initSdgReveal() {
+    var grids = document.querySelectorAll("[data-sdg-reveal]");
+    if (!grids.length) return;
+
+    Array.prototype.forEach.call(grids, function (grid) {
+      var cards = grid.querySelectorAll(".sdg-card");
+      cards.forEach(function (card, i) {
+        card.style.setProperty("--sdg-delay", (i * 60) + "ms");
+      });
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      grids.forEach(function (g) { g.classList.add("is-visible"); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    grids.forEach(function (g) { observer.observe(g); });
+  }
+
   /* ---------- Stat count-up ---------- */
   function initCountUp() {
     var counters = document.querySelectorAll("[data-countup]");
@@ -602,6 +634,7 @@
     initSocialSticky();
     initNav();
     initReveal();
+    initSdgReveal();
     initCountUp();
     initHeader();
     initContactForm();
