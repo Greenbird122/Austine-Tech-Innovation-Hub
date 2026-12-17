@@ -888,7 +888,8 @@ main { padding-top: 0; }
   gap: var(--space-4) var(--space-5);
 }
 
-.team-card { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.team-card { border-top: 2px solid var(--ink); padding-top: var(--space-3); transition: transform var(--dur) ease, box-shadow var(--dur) ease; }
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
 
 .team-photo img {
   width: 100%;
