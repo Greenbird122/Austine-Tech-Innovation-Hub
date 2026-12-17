@@ -441,6 +441,10 @@ main { padding-top: 0; }
 
 .page-intro { font-size: 1.15rem; color: var(--ink-soft); max-width: 56ch; }
 
+.page-header--centered { text-align: center; }
+.page-header--centered .page-title,
+.page-header--centered .page-intro { margin-left: auto; margin-right: auto; }
+
 /* ---------- Buttons: sharp, ink, invert on hover ---------- */
 .button-primary,
 .button-secondary {
