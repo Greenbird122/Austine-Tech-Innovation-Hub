@@ -902,6 +902,30 @@ main { padding-top: 0; }
 }
 .team-card:hover .team-photo img { border-color: var(--accent); }
 .team-grid.has-selection .team-card:not(.is-selected) .team-photo img { filter: grayscale(100%); }
+
+.team-grid .team-card:last-child { grid-column: 2; }
+
+.team-gallery-wrap { position: relative; }
+.team-gallery-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.7);
+  z-index: 2;
+  transition: opacity var(--dur) ease;
+}
+.team-gallery-loader.is-hidden { opacity: 0; pointer-events: none; }
+.team-gallery-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--ink-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: teamSpin 0.8s linear infinite;
+}
+@keyframes teamSpin { to { transform: rotate(360deg); } }
 .team-card.is-selected .team-photo img { border-color: var(--accent); }
 
 .team-name { font-size: 1.2rem; }
@@ -1191,6 +1215,7 @@ main { padding-top: 0; }
    ========================================================================== */
 @media (max-width: 1020px) {
   .service-grid, .project-grid, .team-grid, .engagement-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid .team-card:last-child { grid-column: 1 / -1; justify-self: center; max-width: 50%; }
   .process-steps { grid-template-columns: repeat(2, 1fr); }
   .case-study { grid-template-columns: 1fr; gap: var(--space-4); }
   .contact-details-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1267,6 +1292,7 @@ main { padding-top: 0; }
 
 
   .service-grid, .project-grid, .team-grid, .engagement-grid { grid-template-columns: 1fr; }
+  .team-grid .team-card:last-child { grid-column: auto; max-width: none; justify-self: stretch; }
   .process-steps { grid-template-columns: 1fr; }
   .contact-details-grid { grid-template-columns: 1fr; }
   .footer-columns { grid-template-columns: 1fr 1fr; gap: var(--space-2); }

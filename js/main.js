@@ -550,6 +550,27 @@
     });
   }
 
+  /* ---------- Team gallery loader ----------
+     Hide the small spinner once the gallery images have loaded. */
+  function initTeamGalleryLoader() {
+    var wrap = document.querySelector(".team-gallery-wrap");
+    if (!wrap) return;
+    var loader = wrap.querySelector(".team-gallery-loader");
+    if (!loader) return;
+    var imgs = wrap.querySelectorAll("img");
+    var remaining = imgs.length;
+    function done() {
+      remaining -= 1;
+      if (remaining <= 0) loader.classList.add("is-hidden");
+    }
+    imgs.forEach(function (img) {
+      if (img.complete) done();
+      else { img.addEventListener("load", done); img.addEventListener("error", done); }
+    });
+    if (!imgs.length) loader.classList.add("is-hidden");
+    setTimeout(function () { loader.classList.add("is-hidden"); }, 4000);
+  }
+
   /* ---------- Contact form (mailto)
      POST to mailto: is unreliable across browsers — build the mailto: URL
      from the fields instead. Still no backend, nothing leaves the page. */
@@ -723,6 +744,7 @@
     initHorizontalGallery();
     initStackingCards();
     initTeamSelection();
+    initTeamGalleryLoader();
     initTypewriter();
     initGalleryPage();
   }
