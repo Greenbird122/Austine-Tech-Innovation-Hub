@@ -470,6 +470,52 @@
     update();
   }
 
+  /* ---------- Scroll stacking cards (mobile) ----------
+     On small screens the gallery becomes a stack of sticky cards that
+     cover each other as the user scrolls, with a subtle scale on the
+     card being covered. Respects reduced motion. */
+  function initStackingCards() {
+    var section = document.querySelector("[data-horizontal-scroll]");
+    if (!section) return;
+    var track = section.querySelector(".scroll-gallery-track");
+    if (!track) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function isMobile() { return window.innerWidth <= 820; }
+    function cards() { return Array.prototype.slice.call(track.querySelectorAll(".scroll-gallery-card")); }
+
+    function update() {
+      var list = cards();
+      if (!isMobile() || reduceMotion) {
+        list.forEach(function (c) { c.style.transform = ""; });
+        return;
+      }
+      var stickyTop = window.innerWidth <= 560 ? 80 : 96;
+      list.forEach(function (card, i) {
+        var next = list[i + 1];
+        if (!next) { card.style.transform = ""; return; }
+        var rect = card.getBoundingClientRect();
+        var nextRect = next.getBoundingClientRect();
+        var overlap = rect.bottom - nextRect.top;
+        if (overlap <= 0) { card.style.transform = ""; return; }
+        var progress = Math.min(1, overlap / (rect.height * 0.6));
+        var scale = 1 - 0.06 * progress;
+        card.style.transform = "scale(" + scale.toFixed(3) + ")";
+      });
+    }
+
+    var ticking = false;
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    update();
+  }
+
   /* ---------- Contact form (mailto)
      POST to mailto: is unreliable across browsers — build the mailto: URL
      from the fields instead. Still no backend, nothing leaves the page. */
@@ -641,6 +687,7 @@
     initCarousels();
     initFreezeSections();
     initHorizontalGallery();
+    initStackingCards();
     initTypewriter();
     initGalleryPage();
   }

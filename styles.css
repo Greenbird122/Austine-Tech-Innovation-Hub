@@ -1175,6 +1175,10 @@ main { padding-top: 0; }
   html { scroll-behavior: auto; }
   .js [data-animate] { opacity: 1; transform: none; transition: none; }
   .js .sdg-grid[data-sdg-reveal] .sdg-card { opacity: 1; transform: none; transition: none; }
+  .js .scroll-gallery-card { transform: none !important; transition: none; }
+@media (prefers-reduced-motion: reduce) and (max-width: 820px) {
+  .scroll-gallery-card { position: static; margin-bottom: var(--space-3); }
+}
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
 
@@ -1639,13 +1643,18 @@ main { padding-top: 0; }
   width: max-content;
   will-change: transform;
 }
-.scroll-gallery-track img {
+.scroll-gallery-card {
+  flex-shrink: 0;
+  display: block;
+  line-height: 0;
+}
+.scroll-gallery-card img {
   height: 65vh;
   max-height: 520px;
   width: auto;
   max-width: none;
   border: var(--rule-strong);
-  flex-shrink: 0;
+  display: block;
 }
 
 /* ==========================================================================
@@ -1706,7 +1715,7 @@ main { padding-top: 0; }
   .hero-kicker { margin-bottom: var(--space-3); font-size: 0.95rem; }
   .hero-build { margin-bottom: var(--space-3); font-size: 1.15rem; }
 
-  /* gallery on mobile & tablet: vertically arranged clean column grid */
+  /* gallery on mobile & tablet: stacking cards on scroll */
   .scroll-gallery-section {
     height: auto;
     padding: var(--space-5) var(--space-3);
@@ -1722,19 +1731,38 @@ main { padding-top: 0; }
     margin-bottom: var(--space-4);
   }
   .scroll-gallery-track {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     width: 100%;
     transform: none !important;
   }
-  .scroll-gallery-track img {
+  .scroll-gallery-card {
+    position: sticky;
+    top: 96px;
+    margin-bottom: 40vh;
+    background: var(--paper);
+    border: var(--rule-strong);
+    will-change: transform;
+    transform-origin: top center;
+  }
+  .scroll-gallery-card:last-child {
+    margin-bottom: 0;
+  }
+  .scroll-gallery-card:nth-child(1) { z-index: 1; }
+  .scroll-gallery-card:nth-child(2) { z-index: 2; }
+  .scroll-gallery-card:nth-child(3) { z-index: 3; }
+  .scroll-gallery-card:nth-child(4) { z-index: 4; }
+  .scroll-gallery-card:nth-child(5) { z-index: 5; }
+  .scroll-gallery-card:nth-child(6) { z-index: 6; }
+  .scroll-gallery-card img {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     max-height: none;
-    border: var(--rule-strong);
+    border: none;
+    display: block;
   }
 }
 
@@ -1761,15 +1789,15 @@ main { padding-top: 0; }
   .hero-kicker { margin-bottom: var(--space-2); font-size: 0.88rem; }
   .hero-build { margin-bottom: var(--space-2); font-size: 1rem; }
 
-  /* gallery on phones: stacked 1-column layout */
+  /* gallery on phones: tighter stacking cards */
   .scroll-gallery-section {
     padding: var(--space-4) var(--space-2);
   }
-  .scroll-gallery-track {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
+  .scroll-gallery-card {
+    top: 80px;
+    margin-bottom: 32vh;
   }
-  .scroll-gallery-track img {
+  .scroll-gallery-card img {
     aspect-ratio: 16 / 10;
   }
 }
