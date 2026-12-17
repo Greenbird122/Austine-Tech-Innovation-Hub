@@ -500,8 +500,9 @@
         var overlap = rect.bottom - nextRect.top;
         if (overlap <= 0) { card.style.transform = ""; return; }
         var progress = Math.min(1, overlap / (rect.height * 0.6));
-        var scale = 1 - 0.06 * progress;
-        card.style.transform = "scale(" + scale.toFixed(3) + ")";
+        var scale = 1 - 0.05 * progress;
+        var lift = -6 * progress;
+        card.style.transform = "translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
       });
     }
 
